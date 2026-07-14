@@ -1,0 +1,31 @@
+{
+  "_comment": "Entertainment Scoring Engine weights (src/entertainmentScore.js). Weights should sum to 100 but aren't enforced to — they're normalised at scoring time regardless.",
+
+  "weights": {
+    "metadata": 25,
+    "popularity": 20,
+    "recency": 15,
+    "categoryMatch": 15,
+    "audioEnergy": 10,
+    "motion": 10,
+    "randomBonus": 5
+  },
+
+  "recencyDecayDays": 365,
+  "popularityLogBase": 10,
+  "randomBonusMax": 5,
+
+  "creatorDiversity": {
+    "recentPenaltyMultiplier": 0.5,
+    "freshBonus": 1.05
+  },
+
+  "duplicateDetection": {
+    "titleSimilarityThreshold": 0.75
+  },
+
+  "candidateRefinement": {
+    "_comment": "Two-phase scoring: cheap metadata-only scoring ranks ALL candidates first (no downloads needed); only the top N of those get downloaded for real audio/motion analysis before final selection. Keeps a 100-candidate pool fast instead of downloading everything just to discard most of it.",
+    "topNForDeepAnalysis": 15
+  }
+}

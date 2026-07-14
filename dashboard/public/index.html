@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shorts Bot — Control</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark"></div>
+    <div>
+      <h1>Shorts Bot — Control</h1>
+      <div class="sub">local pipeline monitor</div>
+    </div>
+  </div>
+  <div class="conn-status">
+    <div class="conn-dot" id="connDot"></div>
+    <span id="connText">connecting…</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- ── Configuration panel ─────────────────────────────────────────── -->
+  <div class="panel">
+    <p class="panel-title">New Run</p>
+
+    <div class="field">
+      <label for="topicInput">Topic <span style="color:var(--text-dimmer)">(optional — overrides random game/trend)</span></label>
+      <input type="text" id="topicInput" placeholder="leave blank for auto / random">
+    </div>
+
+    <div class="field">
+      <label for="modeSelect">Mode</label>
+      <select id="modeSelect">
+        <option value="">🎲 Random</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="langSelect">Language</label>
+      <select id="langSelect"></select>
+    </div>
+
+    <div class="field">
+      <label for="seriesSelect">Series</label>
+      <select id="seriesSelect">
+        <option value="__random__">🎲 Random</option>
+        <option value="__custom__">✍️ New / custom…</option>
+      </select>
+    </div>
+    <div class="sub-fields" id="seriesCustomWrap">
+      <div class="field">
+        <input type="text" id="seriesCustomInput" placeholder="New series name">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="gameSelect">Gameplay</label>
+      <select id="gameSelect">
+        <option value="__random__">🎲 Random (weighted)</option>
+        <option value="__none__">🚫 No gameplay (stock footage)</option>
+      </select>
+    </div>
+
+    <div class="sub-fields visible" id="gameplayOptionsWrap">
+      <div class="field">
+        <label for="categorySelect">Category</label>
+        <select id="categorySelect">
+          <option value="">🎲 Random (weighted)</option>
+        </select>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="montageCheck">
+        <span>Build a multi-clip montage</span>
+      </label>
+
+      <div class="sub-fields" id="montageOptionsWrap">
+        <div class="field">
+          <label for="montageStyleSelect">Montage style</label>
+          <select id="montageStyleSelect">
+            <option value="">🎲 Random</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="montagePresetSelect">Preset <span style="color:var(--text-dimmer)">(overrides style)</span></label>
+          <select id="montagePresetSelect">
+            <option value="">None</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <button class="run-btn start" id="runBtn">▶ Start Run</button>
+    <p class="hint" id="runHint">Only one run can be active at a time — starting a new one is blocked while another is in progress.</p>
+  </div>
+
+  <!-- ── Monitoring panel ────────────────────────────────────────────── -->
+  <div class="panel">
+    <p class="panel-title">Pipeline Status</p>
+
+    <div class="stage-tracker" id="stageTracker"></div>
+
+    <div class="run-meta" id="runMeta">
+      <span class="cmd">No run selected</span>
+    </div>
+
+    <div class="log-pane" id="logPane">
+      <div class="empty-state">Start a run, or select one from history below, to see live output here.</div>
+    </div>
+
+    <p class="history-title">Run History</p>
+    <table class="history" id="historyTable">
+      <thead>
+        <tr><th>Started</th><th>Command</th><th>Status</th><th>Duration</th></tr>
+      </thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+    <div class="empty-history" id="historyEmpty" style="display:none">No runs yet — start one above.</div>
+  </div>
+
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

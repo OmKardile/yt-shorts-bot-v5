@@ -1,0 +1,37 @@
+# Secrets — never commit this. Set these as environment variables on
+# whatever host you deploy to instead (Render dashboard, etc).
+.env
+.env.*
+!.env.example
+.env copy
+
+# Dependencies
+node_modules/
+
+# Local working data / caches — regenerated automatically, and on a host
+# with ephemeral storage (e.g. Render free tier) these don't persist
+# across restarts anyway.
+assets/work/
+assets/output/
+assets/music-cache/
+assets/dashboard-runs/
+assets/clip-history.json
+assets/creator-history.json
+assets/series.json
+
+# User-supplied local media — machine-specific, not meant to travel with the repo
+assets/gameplay-clips/*.mp4
+assets/gameplay-clips/*.mov
+assets/gameplay-clips/*.mkv
+assets/music/*.mp3
+assets/music/*.wav
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

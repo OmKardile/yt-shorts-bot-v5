@@ -1,0 +1,136 @@
+{
+  "_comment": "Montage styles for src/montageBuilder.js. 'xfade' values are real ffmpeg xfade filter transition names (https://ffmpeg.org/ffmpeg-filters.html#xfade) — xfade:null means an instant hard cut (no transition filter applied). Effects marked implemented:false are configured extension points, not yet wired into rendering — see README for what's actually active.",
+
+  "defaultClipCountRange": [5, 12],
+
+  "styles": {
+    "Chill": {
+      "clipDurationSeconds": [10, 18],
+      "clipCountRange": [5, 8],
+      "transitionDurationSeconds": 1.2,
+      "transitions": [
+        { "name": "Crossfade", "xfade": "fade", "weight": 70 },
+        { "name": "Dissolve", "xfade": "dissolve", "weight": 30 }
+      ],
+      "musicMood": "lofi",
+      "cutFrequency": "low",
+      "effects": [
+        { "name": "Vignette", "weight": 30, "implemented": true }
+      ]
+    },
+    "Cinematic": {
+      "clipDurationSeconds": [8, 15],
+      "clipCountRange": [6, 9],
+      "transitionDurationSeconds": 1.0,
+      "transitions": [
+        { "name": "Crossfade", "xfade": "fade", "weight": 50 },
+        { "name": "Dissolve", "xfade": "dissolve", "weight": 50 }
+      ],
+      "musicMood": "cinematic",
+      "cutFrequency": "low",
+      "effects": [
+        { "name": "Letterboxing", "weight": 100, "implemented": true },
+        { "name": "Vignette", "weight": 40, "implemented": true }
+      ]
+    },
+    "Competitive": {
+      "clipDurationSeconds": [5, 10],
+      "clipCountRange": [6, 10],
+      "transitionDurationSeconds": 0.4,
+      "transitions": [
+        { "name": "Hard Cut", "xfade": null, "weight": 60 },
+        { "name": "Slide", "xfade": "slideleft", "weight": 25 },
+        { "name": "Zoom", "xfade": "zoomin", "weight": 15 }
+      ],
+      "musicMood": "epic",
+      "cutFrequency": "medium",
+      "effects": [
+        { "name": "Zoom Punch", "weight": 25, "implemented": true }
+      ]
+    },
+    "Fast": {
+      "clipDurationSeconds": [3, 7],
+      "clipCountRange": [8, 12],
+      "transitionDurationSeconds": 0.25,
+      "transitions": [
+        { "name": "Hard Cut", "xfade": null, "weight": 50 },
+        { "name": "Whip", "xfade": "slideright", "weight": 30 },
+        { "name": "Flash", "xfade": "fadewhite", "weight": 20 }
+      ],
+      "musicMood": "electronic",
+      "cutFrequency": "high",
+      "effects": [
+        { "name": "Zoom Punch", "weight": 35, "implemented": true },
+        { "name": "Camera Shake", "weight": 15, "implemented": false }
+      ]
+    },
+    "Hyper Edit": {
+      "clipDurationSeconds": [2, 5],
+      "clipCountRange": [10, 12],
+      "transitionDurationSeconds": 0.2,
+      "transitions": [
+        { "name": "Hard Cut", "xfade": null, "weight": 60 },
+        { "name": "Flash", "xfade": "fadewhite", "weight": 20 },
+        { "name": "Zoom", "xfade": "zoomin", "weight": 10 },
+        { "name": "Whip", "xfade": "slideleft", "weight": 10 }
+      ],
+      "musicMood": "electronic",
+      "cutFrequency": "very high",
+      "effects": [
+        { "name": "Zoom Punch", "weight": 40, "implemented": true },
+        { "name": "Chromatic Aberration", "weight": 20, "implemented": true },
+        { "name": "Glow", "weight": 15, "implemented": false }
+      ]
+    },
+    "Story": {
+      "clipDurationSeconds": [10, 18],
+      "clipCountRange": [5, 7],
+      "transitionDurationSeconds": 1.5,
+      "transitions": [
+        { "name": "Crossfade", "xfade": "fade", "weight": 80 },
+        { "name": "Dissolve", "xfade": "dissolve", "weight": 20 }
+      ],
+      "musicMood": "cinematic",
+      "cutFrequency": "low",
+      "effects": [
+        { "name": "Letterboxing", "weight": 60, "implemented": true }
+      ]
+    },
+    "Meme": {
+      "clipDurationSeconds": [3, 8],
+      "clipCountRange": [6, 10],
+      "transitionDurationSeconds": 0.3,
+      "transitions": [
+        { "name": "Hard Cut", "xfade": null, "weight": 40 },
+        { "name": "Zoom", "xfade": "zoomin", "weight": 30 },
+        { "name": "Flash", "xfade": "fadewhite", "weight": 30 }
+      ],
+      "musicMood": "gaming",
+      "cutFrequency": "high",
+      "effects": [
+        { "name": "Freeze Frame", "weight": 30, "implemented": true },
+        { "name": "Zoom Punch", "weight": 30, "implemented": true }
+      ]
+    },
+    "Relaxing": {
+      "clipDurationSeconds": [12, 18],
+      "clipCountRange": [5, 6],
+      "transitionDurationSeconds": 2.0,
+      "transitions": [
+        { "name": "Crossfade", "xfade": "fade", "weight": 100 }
+      ],
+      "musicMood": "relaxing",
+      "cutFrequency": "very low",
+      "effects": [
+        { "name": "Vignette", "weight": 20, "implemented": true }
+      ]
+    }
+  },
+
+  "presets": {
+    "_comment": "Named shortcuts users can pass via --montage-preset — just an alias to a style plus overrides, editable without touching code.",
+    "gaming-shorts": { "style": "Fast", "overrides": { "clipDurationSeconds": [2, 4] } },
+    "story-documentary": { "style": "Story" },
+    "meme-machine": { "style": "Meme" }
+  }
+}

@@ -1,0 +1,72 @@
+services:
+  - type: web
+    name: yt-shorts-bot-dashboard
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      # ── Non-secret defaults — safe to keep here ─────────────────────────────
+      - key: AI_PROVIDER
+        value: auto
+      - key: VOICE_ENGINE_PRIORITY
+        value: typecast,elevenlabs,deepgram,edge-tts,gtts
+      - key: ENABLE_MUSIC
+        value: "true"
+      - key: TREND_REGION
+        value: IN
+      - key: TREND_WINDOW_DAYS
+        value: "7"
+      - key: UPLOAD_PRIVACY
+        value: public
+      - key: NODE_ENV
+        value: production
+
+      # ── Secrets — sync: false makes Render prompt for these in the
+      # dashboard instead of storing real values in this file. Fill them in
+      # once after the first deploy, under your service's Environment tab. ──
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: TYPECAST_API_KEY
+        sync: false
+      - key: TYPECAST_VOICE_ID
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: DEEPGRAM_API_KEY
+        sync: false
+      - key: PEXELS_API_KEY
+        sync: false
+      - key: PIXABAY_API_KEY
+        sync: false
+      - key: COVERR_API_KEY
+        sync: false
+      - key: TWITCH_CLIENT_ID
+        sync: false
+      - key: TWITCH_CLIENT_SECRET
+        sync: false
+      - key: JAMENDO_CLIENT_ID
+        sync: false
+      - key: YOUTUBE_CLIENT_ID
+        sync: false
+      - key: YOUTUBE_CLIENT_SECRET
+        sync: false
+      - key: YOUTUBE_REFRESH_TOKEN
+        sync: false
+      # Required — see DEPLOY.md. Without this, your dashboard is public
+      # with no password once deployed.
+      - key: DASHBOARD_PASSWORD
+        sync: false
+
+      # ── Optional — persists series numbering + clip/creator dedup history
+      # across free-tier restarts via your GitHub repo. See DEPLOY.md. ──────
+      - key: GITHUB_STATE_REPO
+        sync: false
+      - key: GITHUB_STATE_TOKEN
+        sync: false
+      - key: GITHUB_STATE_BRANCH
+        value: bot-state

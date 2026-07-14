@@ -1,0 +1,50 @@
+{
+  "_comment": "Config for src/musicEngine.js. All tunable without touching code.",
+
+  "cooldownDays": 30,
+  "historyLimitPerMood": 200,
+  "preferInstrumental": true,
+
+  "moods": [
+    "cinematic", "epic", "gaming", "electronic", "synthwave",
+    "ambient", "horror", "emotional", "corporate", "relaxing", "lofi"
+  ],
+
+  "fallbackChain": {
+    "_comment": "If a search for a mood returns nothing, try these in order before giving up.",
+    "epic gaming": ["epic", "cinematic", "instrumental"],
+    "synthwave": ["electronic", "instrumental"],
+    "lofi": ["ambient", "relaxing", "instrumental"],
+    "horror": ["ambient", "cinematic"],
+    "corporate": ["ambient", "instrumental"],
+    "_default": ["instrumental", "ambient"]
+  },
+
+  "moodToNarrationKeywords": {
+    "_comment": "Simple keyword-based mood detection from the narration script + content mode. Not sentiment ML — a heuristic starting point, easy to extend.",
+    "horror": ["scary", "terrifying", "horror", "nightmare", "haunted", "creepy"],
+    "epic": ["insane", "epic", "legendary", "unbelievable", "record", "clutch"],
+    "emotional": ["heartbreaking", "emotional", "touching", "tragic", "sad"],
+    "corporate": ["business", "company", "startup", "market", "economy"],
+    "relaxing": ["calm", "peaceful", "relax", "chill", "cozy"]
+  },
+
+  "scoringWeights": {
+    "moodMatch": 30,
+    "durationFit": 15,
+    "bpmFit": 10,
+    "popularity": 15,
+    "freshness": 10,
+    "cooldownPenalty": 15,
+    "energyMatch": 5
+  },
+
+  "audioMixing": {
+    "musicVolumeDb": -18,
+    "duckedVolumeDb": -28,
+    "fadeInSeconds": 1.5,
+    "fadeOutSeconds": 2.0,
+    "duckingAttackMs": 150,
+    "duckingReleaseMs": 400
+  }
+}

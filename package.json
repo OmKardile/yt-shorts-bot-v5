@@ -1,0 +1,24 @@
+{
+  "name": "yt-shorts-bot-v3",
+  "version": "3.0.0",
+  "description": "YouTube Shorts automation: dual AI script providers, 4-tier expressive TTS cascade, mode + language aware captions/color grading, auto-upload",
+  "main": "pipeline.js",
+  "scripts": {
+    "start": "node pipeline.js",
+    "auth": "node src/auth.js",
+    "modes": "node pipeline.js --list-modes",
+    "languages": "node pipeline.js --list-languages",
+    "montage-styles": "node pipeline.js --list-montage-styles",
+    "dashboard": "node dashboard/server.js",
+    "clip": "node autoClip.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "axios": "^1.18.1",
+    "dotenv": "^16.6.1",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "googleapis": "^140.0.0",
+    "node-gtts": "^2.0.1"
+  }
+}

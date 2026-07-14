@@ -1,0 +1,9 @@
+{
+  "_comment": "Used by src/entertainmentScore.js's metadata scoring factor. Distinct from config/gameplay-config.json's categoryKeywords, which classifies a clip's CONTENT TYPE for montage/category selection — these keywords instead score raw entertainment-value signal in a title. Add/edit freely, no code changes needed.",
+
+  "Epic": ["epic", "insane", "crazy", "clutch", "ace", "1v5", "1v4", "1v3", "record", "speedrun", "world record", "legendary", "destroyed", "impossible", "godlike"],
+  "Funny": ["funny", "fails", "wtf", "meme", "laugh", "trolling", "broken", "glitch", "lol", "lmao", "hilarious"],
+  "Competitive": ["ranked", "pro", "tournament", "champion", "competitive", "esports", "scrim", "pro play"],
+  "Racing": ["drift", "overtake", "lap", "speed", "finish", "race", "grand prix", "pole position"],
+  "Horror": ["jumpscare", "scary", "horror", "terrifying", "panic", "creepy", "nightmare"]
+}
