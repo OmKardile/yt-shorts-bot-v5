@@ -36,6 +36,11 @@ Fill in `.env` (copy from the template already in the repo — most keys are pre
 ## 2. Quick start
 
 ```bash
+# First validate your account, will return YOUTUBE_REFRESH_TOKEN for uploading videos
+npm run auth
+```
+
+```bash
 # Simplest possible run — everything (mode, series, game, category) is randomly picked
 node pipeline.js
 ```
