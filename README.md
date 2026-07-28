@@ -1,4 +1,4 @@
-# YouTube Shorts Bot v3
+# YouTube Shorts Bot v5
 
 Automated YouTube Shorts pipeline: AI script generation → TTS voiceover → footage (stock or gameplay) → burned-in captions → upload. Includes an optional multi-clip **Gameplay Montage & Music Intelligence Engine** and a standalone **auto-clipper** for your own stream recordings.
 
